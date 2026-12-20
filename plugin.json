@@ -1,0 +1,39 @@
+{
+  "id": "beamer",
+  "name": "Beamer und Audio",
+  "version": "1.0.0",
+  "description": "Steuert die fest installierten NEC-Projektoren (PJLink) und die Up2Stream-/LinkPlay-Audioverstärker im Gebäude: Status, Ein/Aus, Quelle, Lautstärke.",
+  "php": ">=8.2",
+  "extensions": [
+    "simplexml",
+    "curl"
+  ],
+  "entry": "start.php",
+  "scopes": [
+    "user:self"
+  ],
+  "permissions": {
+    "view": "Status der Projektoren und Verstärker ansehen",
+    "operate": "Projektoren und Verstärker bedienen",
+    "admin": "Konfiguration bearbeiten (Geräte, Passwörter, Quellen)"
+  },
+  "config": [
+    {
+      "key": "data_dir",
+      "label": "Datenordner",
+      "type": "text",
+      "required": false,
+      "help": "Konfiguration (mit den Projektor-Passwörtern), Sitzungen und Logs. Ausserhalb der abrufbaren Dateien und regelmässig sichern. Leer: plugin-data/beamer neben dem Ordner plugins."
+    }
+  ],
+  "hooks": {
+    "install": "hooks/install.php",
+    "update": "hooks/update.php",
+    "uninstall": "hooks/uninstall.php"
+  },
+  "preserve": [
+    "img/logo.png",
+    "img/icon.png",
+    "chromecast_anleitung.pdf"
+  ]
+}

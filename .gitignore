@@ -1,0 +1,17 @@
+/config.local.php
+/easychurch.key.php
+/logs/
+/.vs/
+/dist/
+*.log
+
+# Gestaltung und Unterlagen der eigenen Gemeinde (nicht frei verwendbar, bleiben bei Updates erhalten)
+/img/logo.png
+/img/icon.png
+/img/icon-512.png
+/img/pfimi-logo-weiss.png
+/chromecast_anleitung.pdf
+
+# Notizen fuer die lokale Arbeit
+/memory.md
+/ToDo.md
