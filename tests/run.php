@@ -93,6 +93,9 @@ check('Name wird bereinigt', functionLoginFromTicketUser(['name' => "A\nB"] + $u
 check('Weiterleitung nur auf Seiten der App', functionLandingPath('audio.php') === 'audio.php' && functionLandingPath('//evil.example') === 'index.php'
     && functionLandingPath('https://evil.example/x.php') === 'index.php' && functionLandingPath('settings.php?x=1') === 'settings.php?x=1');
 check('eigenständig: Ansehen offen, Konfiguration nie', functionCan('view') && !functionCan('admin'));
+check('eigenständig: Menü ohne Konfiguration', !isset(functionNavPages()['settings.php']) && isset(functionNavPages()['audio.php']));
+check('eigenständig: Logo ausser bei showLogo=false', functionShowLogo(null) && functionShowLogo(simplexml_load_string('<setting><showLogo>true</showLogo></setting>')) && !functionShowLogo(simplexml_load_string('<setting><showLogo>false</showLogo></setting>')));
+check('eigenständig: Seitenleiste mit Logo-Bereich', strpos(functionShellTopHtml(null, 'index.php'), 'class="sidebar"') !== false);
 check('Netz-Prüfung: erlaubte Adresse', functionIsAllowedToOperate('172.16.5.9', '172.16.,127.0.0.1') && !functionIsAllowedToOperate('8.8.8.8', '172.16.') && !functionIsAllowedToOperate('172.16.5.9', ''));
 
 echo "Hooks\n";
@@ -137,6 +140,10 @@ $withCookie = ['beamer_session' => $session];
 check('mit Sitzung: ansehen und bedienen, nicht verwalten',
     inPlugin("echo (functionCan('view')?'v':'-').(functionCan('operate')?'o':'-').(functionCan('admin')?'a':'-');", [], $withCookie) === 'vo-');
 check('Akteur steht im Log', inPlugin('echo functionActor();', [], $withCookie) === 'Anna (7)');
+check('Plugin: kein Logo, keine Seitenleiste, Menü oben', inPlugin(<<<'PHP'
+    $h = functionShellTopHtml(null, 'index.php'); echo (functionShowLogo(null) ? 'L' : '-') . (strpos($h, 'sidebar') === false ? '-' : 'S') . (strpos($h, 'class="topnav"') !== false ? 'T' : '-');
+    PHP, [], $withCookie) === '--T');
+check('Plugin: Konfiguration im Menü nur für admin', strpos(inPlugin("echo functionShellTopHtml(null, 'index.php');", [], $withCookie), 'settings.php') === false);
 check('nur operate genügt auch zum Ansehen', inPlugin("session_save_path(functionPluginDataDir().'/sessions'); session_name(functionSessionName()); session_start(); \$_SESSION['portal']['rights']=['operate']; session_write_close(); echo 'x';", [], $withCookie) === 'x'
     && inPlugin("echo functionCan('view')?'ja':'nein';", [], $withCookie) === 'ja');
 check('Aktion wird im Log festgehalten', inPlugin("functionAudit(null, \"B-1: Ein\\nAus\"); echo trim(file_get_contents(functionDataDir().'/actions.log'));", [], $withCookie) !== ''

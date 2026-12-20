@@ -20,7 +20,7 @@
     function labels() {
         var lt = d.getAttribute('data-layout') === 'desktop'
             ? 'Mobile-Ansicht (kompakt) verwenden'
-            : 'Desktop-Ansicht mit Seitenleiste verwenden';
+            : 'Desktop-Ansicht (breit) verwenden';
         var tt = d.getAttribute('data-theme') === 'dark' ? 'Helles Design verwenden' : 'Dunkles Design verwenden';
         if (layoutBtn) { layoutBtn.setAttribute('data-tip', lt); layoutBtn.setAttribute('aria-label', lt); }
         if (themeBtn) { themeBtn.setAttribute('data-tip', tt); themeBtn.setAttribute('aria-label', tt); }

@@ -80,15 +80,83 @@ ini_set('error_log', functionDataDir() . '/php-error.log');
 /**
  * Gestaltung der eigenen Gemeinde, nicht im Repository: Logo als img/logo.png (weiss, ca. 3:1),
  * Fusszeile und Hinweis fuer Unberechtigte in der Konfiguration. Fehlt das Logo, steht der Seitentitel da.
+ * Eigenstaendig laesst sich das Logo mit <showLogo>false</showLogo> ausblenden. Im Plugin zeigt das Portal
+ * Logo und Hauptmenue, die App selbst zeigt dann kein Logo.
  */
+function functionShowLogo($config) {
+    if (functionIsPlugin()) {
+        return false;
+    }
+    $value = ($config !== null && isset($config->showLogo)) ? strtolower(trim("".$config->showLogo)) : '';
+    return !in_array($value, array('false', '0', 'nein', 'no', 'off'), true);
+}
+
 function functionBrandHtml($config, $width, $height) {
     $title = ($config !== null && isset($config->pageTitle) && trim("".$config->pageTitle) !== '') ? trim("".$config->pageTitle) : 'Projektor Manager';
     $file = dirname(__DIR__) . '/img/logo.png';
-    if (is_file($file)) {
+    if (is_file($file) && functionShowLogo($config)) {
         return '<img src="img/logo.png?v=' . filemtime($file) . '" alt="' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8')
             . '" width="' . (int)$width . '" height="' . (int)$height . '">';
     }
     return '<span class="brand-text">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</span>';
+}
+
+/** Seiten der App fuer das Menue. Die Konfiguration sieht nur, wer das Recht admin hat. */
+function functionNavPages() {
+    $pages = array(
+        'index.php' => 'Projektoren',
+        'audio.php' => 'Audio-Steuerung',
+        'index.php#doku' => 'Dokumentation',
+    );
+    if (functionCan('admin')) {
+        $pages['settings.php'] = 'Konfiguration';
+    }
+    return $pages;
+}
+
+function functionNavLinksHtml($current) {
+    $html = '';
+    foreach (functionNavPages() as $href => $label) {
+        $html .= '<li><a href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '"' . ($href === $current ? ' aria-current="page"' : '') . '>'
+            . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</a></li>';
+    }
+    return $html;
+}
+
+/** Attribut fuer <html>: im Plugin ohne Seitenleiste, mit Menue oben */
+function functionModeAttr() {
+    return ' data-mode="' . (functionIsPlugin() ? 'plugin' : 'standalone') . '"';
+}
+
+/**
+ * Seitenleiste (nur eigenstaendig) und Kopfzeile. Im Plugin steht das Menue waagrecht in der Kopfzeile,
+ * ohne Logo, weil das Portal schon Logo und Hauptmenue zeigt.
+ */
+function functionShellTopHtml($config, $current) {
+    $plugin = functionIsPlugin();
+    $html = '';
+    if (!$plugin) {
+        $html .= '<aside class="sidebar" aria-label="Seitenleiste">'
+            . '<a class="brand" href="./" aria-label="Zur Startseite">' . functionBrandHtml($config, 170, 53) . '</a>'
+            . '<nav aria-label="Navigation"><ul>' . functionNavLinksHtml($current) . '</ul></nav></aside>' . "\n";
+    }
+    $html .= '<div class="content">' . "\n" . '<header class="topbar">';
+    if ($plugin) {
+        $html .= '<nav class="topnav" aria-label="Navigation"><ul>' . functionNavLinksHtml($current) . '</ul></nav><div class="tools">';
+    } else {
+        $other = $current === 'audio.php' ? array('index.php', 'Projektoren') : array('audio.php', 'Audio');
+        $html .= '<a class="brand-m" href="./" aria-label="Zur Startseite">' . functionBrandHtml($config, 109, 34) . '</a>'
+            . '<div class="tools"><a class="page-link" href="' . $other[0] . '">' . $other[1] . '</a>';
+    }
+    $html .= '<button type="button" class="tool" id="toggle-layout" data-tip="Ansicht wechseln" aria-label="Ansicht wechseln">'
+        . '<svg class="ic-to-desktop" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
+        . '<svg class="ic-to-mobile" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>'
+        . '</button>'
+        . '<button type="button" class="tool" id="toggle-theme" data-tip="Design wechseln" aria-label="Design wechseln">'
+        . '<svg class="ic-to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'
+        . '<svg class="ic-to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+        . '</button></div></header>' . "\n";
+    return $html;
 }
 
 function functionFooterHtml($config) {

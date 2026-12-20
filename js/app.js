@@ -382,18 +382,42 @@
             refreshButton.addEventListener('click', function() { window.location.reload(); });
         }
 
-        // Navigation: Etage anklicken oeffnet sie (und schliesst die uebrigen)
-        qsa('.sidebar a[href^="#sec-"]').forEach(function(link) {
-            link.addEventListener('click', function() {
-                var section = qs(link.getAttribute('href'));
-                var toggle = section ? qs('.floor-toggle', section) : null;
-                if (toggle && toggle.getAttribute('aria-expanded') !== 'true') {
-                    toggle.click();
-                }
-            });
-        });
-
         var accordion = qs('#floorAccordion');
+
+        // Filter: nur eine Etage zeigen (und aufklappen) oder alle. Die Wahl bleibt im Browser gespeichert.
+        var filterButtons = qsa('.floor-filter button[data-floor]');
+        function applyFloorFilter(floor) {
+            var section = floor === 'all' ? null : qs('#sec-' + floor);
+            if (floor !== 'all' && !section) {
+                floor = 'all';
+            }
+            filterButtons.forEach(function(button) {
+                button.setAttribute('aria-pressed', button.getAttribute('data-floor') === floor ? 'true' : 'false');
+            });
+            qsa('.floor-section', accordion).forEach(function(item) {
+                item.hidden = section !== null && item !== section;
+            });
+            if (section) {
+                // Gewaehlte Etage aufklappen, die uebrigen zu (wie beim Anklicken im Akkordeon)
+                qsa('.floor-toggle', accordion).forEach(function(button) {
+                    var isSelected = section.contains(button);
+                    button.setAttribute('aria-expanded', isSelected ? 'true' : 'false');
+                    qs('#' + button.getAttribute('aria-controls')).hidden = !isSelected;
+                });
+            }
+            try { if (floor === 'all') { localStorage.removeItem('pf-floor'); } else { localStorage.setItem('pf-floor', floor); } } catch (e) { /* privater Modus */ }
+        }
+        filterButtons.forEach(function(button) {
+            button.addEventListener('click', function() { applyFloorFilter(button.getAttribute('data-floor')); });
+        });
+        if (filterButtons.length > 0) {
+            var savedFloor = null;
+            try { savedFloor = localStorage.getItem('pf-floor'); } catch (e) { /* privater Modus */ }
+            if (savedFloor) {
+                applyFloorFilter(savedFloor);
+            }
+        }
+
         accordion.addEventListener('click', function(evt) {
             var target = evt.target;
             var floorToggle = target.closest('.floor-toggle');

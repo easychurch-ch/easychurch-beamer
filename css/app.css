@@ -371,6 +371,37 @@ footer { max-width: 1100px; margin: 0 auto; padding: 0 1rem 2rem; color: var(--m
 :root[data-layout="desktop"] footer { padding-left: 2rem; }
 :root[data-layout="desktop"] .content { min-width: 0; }
 
+/* ---------- Etagen-Filter (ersetzt die Etagen in der Navigation) ---------- */
+.floor-section[hidden] { display: none; }
+.floor-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.floor-filter button {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer;
+}
+.floor-filter button span { font-weight: 400; color: var(--muted); }
+.floor-filter button:hover { border-color: var(--accent); }
+.floor-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.floor-filter button[aria-pressed="true"] span { color: inherit; }
+@media (max-width: 520px) { .floor-filter button span { display: none; } }
+
+/* ---------- Plugin im Portal: kein Logo, keine Seitenleiste, Menue waagrecht oben ---------- */
+:root[data-mode="plugin"] .shell { display: block; }
+:root[data-mode="plugin"] .topbar {
+    background: var(--bg); color: var(--text); border-bottom: 1px solid var(--line);
+    min-height: 52px; padding: .35rem 1rem; gap: .5rem;
+}
+:root[data-mode="plugin"] .tool:hover { background: rgba(127, 127, 127, .16); }
+.topnav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.topnav::-webkit-scrollbar { display: none; }
+.topnav ul { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; white-space: nowrap; }
+.topnav a {
+    display: block; padding: .45rem .8rem; border-radius: 8px;
+    color: var(--text); text-decoration: none; font-size: .9rem; font-weight: 500;
+}
+.topnav a:hover { background: rgba(127, 127, 127, .14); }
+.topnav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+:root[data-mode="plugin"][data-layout="desktop"] .topbar { padding-left: 2rem; padding-right: 2rem; }
+
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; scroll-behavior: auto !important; }
 }

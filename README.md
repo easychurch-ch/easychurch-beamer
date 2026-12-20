@@ -130,6 +130,10 @@ Wer im erlaubten Netz ist (`allowedIP`), darf bedienen. Logs liegen im Temp-Ordn
 | `operate` | zusätzlich bedienen (Ein/Aus, Quelle, Lautstärke, Stumm, Gruppierung) |
 | `admin` | zusätzlich die Konfiguration bearbeiten (Seite «Konfiguration») |
 
+Im Plugin-Betrieb zeigt die App kein Logo und keine Seitenleiste: Logo und Hauptmenü kommen vom Portal, das Menü der App (Projektoren, Audio-Steuerung,
+Dokumentation, Konfiguration) steht waagrecht oben. «Konfiguration» sehen nur Benutzer mit dem Recht `admin`. Die Etagen wählt man in beiden
+Betriebsarten über den Filter über den Projektoren (Alle, OG, EG, UG); die Wahl bleibt im Browser gespeichert.
+
 Im Plugin-Betrieb gilt `allowedIP` nicht; die Rechte kommen vom Portal. Der Server mit easychurch muss die Projektoren und Verstärker im Gebäude erreichen
 (PJLink Port 4352, Weboberfläche Port 80), sonst zeigt die App alle Geräte als nicht erreichbar.
 
@@ -149,7 +153,7 @@ ein Update lässt sie stehen (`preserve` in `plugin.json`):
 
 | Was | Wo |
 |---|---|
-| Logo (weiss, etwa 3 : 1) | `img/logo.png`. Fehlt es, steht der Seitentitel (`pageTitle`) da. |
+| Logo (weiss, etwa 3 : 1) | `img/logo.png`. Fehlt es oder steht `<showLogo>false</showLogo>` in der Konfiguration, steht der Seitentitel (`pageTitle`) da. Nur eigenständig; im Plugin zeigt die App kein Logo. |
 | Symbol im Browser-Tab | `img/icon.png`. Fehlt es, gilt das neutrale `img/icon.svg`. |
 | Anleitung Chromecast | `chromecast_anleitung.pdf`. Nur wenn die Datei da ist, erscheint der Knopf «Chromecast». |
 | Hinweis für Unberechtigte | `unauthorizedHint` in der Konfiguration, z. B. der Name des WLAN für Mitarbeiter |

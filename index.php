@@ -36,7 +36,7 @@
     }
 ?>
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de"<?php echo functionModeAttr(); ?>>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -59,46 +59,7 @@
 
 <div class="shell">
 
-    <aside class="sidebar" aria-label="Seitenleiste">
-        <a class="brand" href="./" aria-label="Zur Startseite"><?php echo functionBrandHtml($config, 170, 53); ?></a>
-        <nav aria-label="Navigation">
-            <div>
-                <h2>Projektoren</h2>
-                <ul>
-                    <?php foreach ($floorDevices as $floor => $devices) { if (count($devices) === 0) { continue; } ?>
-                    <li><a href="#sec-<?php echo strtolower($floor); ?>"><span><?php echo htmlspecialchars($floorShort[$floor]); ?></span><?php echo htmlspecialchars($floorNames[$floor]); ?></a></li>
-                    <?php } ?>
-                </ul>
-            </div>
-            <div>
-                <h2>Weiteres</h2>
-                <ul>
-                    <li><a href="index.php" aria-current="page">Projektoren</a></li>
-                    <li><a href="audio.php">Audio-Steuerung</a></li>
-                    <li><a href="#doku">Dokumentation</a></li>
-                    <?php if (functionCan('admin')) { ?>
-                    <li><a href="settings.php">Konfiguration</a></li>
-                    <?php } ?>
-                </ul>
-            </div>
-        </nav>
-    </aside>
-
-    <div class="content">
-        <header class="topbar">
-            <a class="brand-m" href="./" aria-label="Zur Startseite"><?php echo functionBrandHtml($config, 109, 34); ?></a>
-            <div class="tools">
-                <a class="page-link" href="audio.php">Audio</a>
-                <button type="button" class="tool" id="toggle-layout" data-tip="Ansicht wechseln" aria-label="Ansicht wechseln">
-                    <svg class="ic-to-desktop" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                    <svg class="ic-to-mobile" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
-                </button>
-                <button type="button" class="tool" id="toggle-theme" data-tip="Design wechseln" aria-label="Design wechseln">
-                    <svg class="ic-to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
-                    <svg class="ic-to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                </button>
-            </div>
-        </header>
+    <?php echo functionShellTopHtml($config, 'index.php'); ?>
 
         <main id="inhalt">
             <div class="page-head">
@@ -115,6 +76,14 @@
                 <?php echo htmlspecialchars(functionUnauthorizedHint($config), ENT_QUOTES, 'UTF-8'); ?>
                 <?php } ?>
             </div>
+            <?php $usedFloors = array_keys(array_filter($floorDevices, 'count')); if (count($usedFloors) > 1) { ?>
+            <div class="floor-filter" role="group" aria-label="Etage filtern">
+                <button type="button" data-floor="all" aria-pressed="true">Alle</button>
+                <?php foreach ($usedFloors as $floor) { ?>
+                <button type="button" data-floor="<?php echo strtolower($floor); ?>" aria-pressed="false" title="<?php echo htmlspecialchars($floorNames[$floor]); ?>"><?php echo htmlspecialchars($floorShort[$floor] === '+' ? 'Weitere' : $floorShort[$floor]); ?> <span><?php echo htmlspecialchars($floorShort[$floor] === '+' ? '' : $floorNames[$floor]); ?></span></button>
+                <?php } ?>
+            </div>
+            <?php } ?>
             <div id="floorAccordion" class="floor-accordion">
             <?php
             foreach ($floorDevices as $floor => $devices) {

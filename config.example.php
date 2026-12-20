@@ -10,6 +10,8 @@ return <<<'XML'
     <unauthorizedHint>Um die Projektoren zu bedienen, musst du im WLAN für Mitarbeiter sein.</unauthorizedHint>
     <!-- Optional: Text der Fusszeile, z. B. die Adresse der Website -->
     <footer>www.example.ch</footer>
+    <!-- Optional: Logo (img/logo.png) ausblenden, dann steht der Seitentitel da. Nur eigenstaendig; im Plugin gibt es nie ein Logo. -->
+    <showLogo>true</showLogo>
     <allowedIP>192.168.,127.0.0.1,::1</allowedIP>
     <password>CHANGE-ME</password>
     <pjlinkClass>1</pjlinkClass>
