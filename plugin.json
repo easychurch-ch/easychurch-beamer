@@ -1,7 +1,7 @@
 {
   "id": "beamer",
   "name": "Beamer und Audio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Steuert die fest installierten NEC-Projektoren (PJLink) und die Up2Stream-/LinkPlay-Audioverstärker im Gebäude: Status, Ein/Aus, Quelle, Lautstärke.",
   "php": ">=8.2",
   "extensions": [
