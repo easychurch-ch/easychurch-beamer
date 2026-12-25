@@ -80,7 +80,7 @@ foreach ($names as $name) {
         $fail("Verbotene Datei im ZIP: $name");
     }
 }
-foreach (['plugin.json', 'start.php', 'index.php', 'audio.php', 'settings.php', 'cronsetdefaults.php', 'config.example.php', 'lib/functions.php', 'lib/portal.php', 'hooks/install.php'] as $needed) {
+foreach (['plugin.json', 'start.php', 'index.php', 'audio.php', 'settings.php', 'cronsetdefaults.php', 'config.example.php', 'lib/functions.php', 'lib/portal.php', 'lib/nightly.php', 'hooks/install.php', 'hooks/task.php'] as $needed) {
     if (!in_array($needed, $names, true)) {
         $fail("Das ZIP ist unvollständig: $needed fehlt.");
     }

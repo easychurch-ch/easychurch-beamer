@@ -4,6 +4,6 @@ DirectoryIndex index.php
     RewriteEngine On
     # Interne Ordner und Dateien sind nicht abrufbar (lib/ bleibt offen: dort liegen die Endpoints)
     RewriteRule ^(tools|tests|dist|logs|\.git|\.github)(/|$) - [F,L]
-    RewriteRule ^lib/(functions|platform|portal|hooks|config-check|pjlink\.class)(\.php|\.)? - [F,L]
+    RewriteRule ^lib/(functions|platform|portal|hooks|nightly|config-check|pjlink\.class)(\.php|\.)? - [F,L]
     RewriteRule ^(config(\.local|\.example)?\.php|easychurch\.key\.php|plugin\.json|memory\.md|ToDo\.md|README\.md|\.gitignore)$ - [F,L]
 </IfModule>

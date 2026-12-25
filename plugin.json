@@ -26,6 +26,17 @@
       "help": "Konfiguration (mit den Projektor-Passwörtern), Sitzungen und Logs. Ausserhalb der abrufbaren Dateien und regelmässig sichern. Leer: plugin-data/beamer neben dem Ordner plugins."
     }
   ],
+  "tasks": [
+    {
+      "key": "nightly",
+      "title": "Nachtlauf der Projektoren",
+      "description": "Schaltet laufende Projektoren aus und stellt die Audio-Verstärker auf Quelle und Lautstärke aus der Konfiguration.",
+      "schedule": "0 3 * * *",
+      "path": "hooks/task.php",
+      "minutes": 15,
+      "on_time_only": true
+    }
+  ],
   "hooks": {
     "install": "hooks/install.php",
     "update": "hooks/update.php",

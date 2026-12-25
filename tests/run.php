@@ -107,6 +107,15 @@ check('Zeitstempel zu alt', !hookSignatureValid($body, $sig, 'geheim', (string) 
 check('ohne Zeitstempel', !hookSignatureValid($body, $sig, 'geheim', ''));
 check('ohne Geheimnis', !hookSignatureValid($body, $sig, '', (string) $now));
 
+echo "Nachtlauf\n";
+require $root . '/lib/nightly.php';
+$run = ['projectors' => [['name' => 'B-1', 'status' => 'changed'], ['name' => 'B-2', 'status' => 'error']], 'audioAmplifiers' => [['name' => 'A-1', 'status' => 'skipped']]];
+check('Meldung nennt fehlerhafte Geräte', cronSetDefaultsSummary($run, 1) === [1, ['Fehler bei: B-2.', 'Geräte umgestellt: 1, schon richtig: 1.']]);
+check('ausserhalb des Zeitfensters ist ein Fehler, doppelter Start nicht', cronSetDefaultsSummary(['message' => 'x'], 2) === [1, ['x']] && cronSetDefaultsSummary(['message' => 'x'], 3)[0] === 0);
+foreach (json_decode((string) file_get_contents($root . '/plugin.json'), true)['tasks'] as $task) {
+    check('Aufgabe ' . $task['key'] . ': Datei vorhanden', is_file($root . '/' . $task['path']));
+}
+
 echo "Konfigurationsprüfung\n";
 $example = (string) require $root . '/config.example.php';
 [$errors, $warnings, $count] = functionCheckConfigXml($example);

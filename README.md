@@ -141,7 +141,8 @@ Datenordner im Plugin-Betrieb (Einstellung `data_dir`, sonst `plugin-data/beamer
 bearbeitbar in der App; jede Fassung bleibt als `config.xml.bak-<Zeit>` erhalten, die letzten fünf), `actions.log` (wer wann was geschaltet hat), Sitzungen, Logs.
 Der Ordner ist nicht abrufbar und gehört ins Backup. Der Hook `install` legt `config.xml` aus `config.example.php` an, ein späteres Update lässt sie in Ruhe.
 
-Die Nachtschaltung (`cronsetdefaults.php`) läuft auch im Plugin-Betrieb, braucht aber weiterhin einen Aufruf vom Server, z. B. den Aufgabenplaner:
+Die Nachtschaltung stösst im Plugin-Betrieb easychurch an, täglich um 03:00 (`tasks` in `plugin.json`, sichtbar unter System → Geplante Aufgaben).
+Ein eigener Eintrag im Aufgabenplaner ist dann überflüssig. Nur ein easychurch ohne diesen Tab braucht ihn weiterhin:
 `php <Plugin-Ordner>/cronsetdefaults.php` (täglich 03:00).
 
 Tests: `php tests/run.php` (Ticket, Rechte, Hooks, Konfigurationsprüfung, Plugin-Betrieb in eigenen Prozessen, Eigenständiger Betrieb).
